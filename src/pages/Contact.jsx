@@ -255,9 +255,7 @@ const Contact = () => {
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">
-                      Monday - Friday
-                    </span>
+                    <span className="text-muted-foreground">Weekdays</span>
                     <span className="font-medium">9:00 AM - 6:00 PM</span>
                   </div>
                   <div className="flex justify-between">
