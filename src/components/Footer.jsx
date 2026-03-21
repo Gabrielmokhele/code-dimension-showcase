@@ -13,25 +13,34 @@ const Footer = () => {
     {
       title: "Services",
       links: [
-        { name: "Software Development", href: "#services" },
-        { name: "IT Consulting", href: "#services" },
-        { name: "VR Solutions", href: "#services" },
+        { name: "Software Development", href: "/services" },
+        { name: "IT Consulting", href: "/services" },
+        { name: "VR Solutions", href: "/services" },
       ],
     },
     {
       title: "Company",
       links: [
-        { name: "About Us", href: "#about" },
-        { name: "Products", href: "#products" },
-        { name: "Contact", href: "#contact" },
+        { name: "About Us", href: "/about" },
+        { name: "Products", href: "/products" },
+        { name: "Contact", href: "/contact" },
       ],
     },
     {
       title: "Legal",
       links: [
-        { name: "Privacy Policy", href: "#" },
-        { name: "Terms of Service", href: "#" },
-        { name: "Cookie Policy", href: "#" },
+        {
+          name: "Privacy Policy",
+          href: "/privacy-policy",
+        },
+        {
+          name: "Terms of Service",
+          href: "/terms-of-service",
+        },
+        {
+          name: "Cookie Policy",
+          href: "/cookie-policy",
+        },
       ],
     },
   ];
@@ -43,7 +52,11 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-2 space-y-6">
             <a href="#home" className="flex items-center gap-2">
-              <img src="/logo.png" alt="CodeDimension Logo" className="w-14 h-14 object-contain" />
+              <img
+                src="/logo.png"
+                alt="CodeDimension Logo"
+                className="w-14 h-14 object-contain"
+              />
               <div className="flex flex-col">
                 <span className="font-display font-bold text-primary text-lg tracking-wide">
                   CodeDimension
@@ -54,7 +67,7 @@ const Footer = () => {
               </div>
             </a>
             <p className="text-muted-foreground text-sm max-w-xs">
-              Transforming businesses through innovative technology solutions. 
+              Transforming businesses through innovative technology solutions.
               Building the future, one line of code at a time.
             </p>
             <div className="flex gap-4">
@@ -74,13 +87,16 @@ const Footer = () => {
           {/* Links */}
           {footerLinks.map((group) => (
             <div key={group.title}>
-              <h3 className="font-semibold text-foreground mb-4">{group.title}</h3>
+              <h3 className="font-semibold text-foreground mb-4">
+                {group.title}
+              </h3>
               <ul className="space-y-3">
                 {group.links.map((link) => (
                   <li key={link.name}>
                     <Link
                       to={link.href}
                       className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                      title={link.description || undefined}
                     >
                       {link.name}
                     </Link>

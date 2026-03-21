@@ -95,7 +95,7 @@ const Contact = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-4 lg:px-8">
+      <section className="py-24 relative">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h1 className="font-display text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-blue-400 to-primary bg-clip-text text-transparent animate-fade-in">
@@ -110,7 +110,7 @@ const Contact = () => {
       </section>
 
       {/* Contact Methods */}
-      <section className="py-16 px-4 lg:px-8">
+      <section className="py-24 relative">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-3 gap-6 mb-16">
             {contactMethods.map((method) => (
