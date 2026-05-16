@@ -14,16 +14,16 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // EmailJS Configuration
-    const serviceId = "YOUR_SERVICE_ID"; // Replace with your EmailJS service ID
-    const templateId = "YOUR_TEMPLATE_ID"; // Replace with your EmailJS template ID
-    const publicKey = "YOUR_PUBLIC_KEY"; // Replace with your EmailJS public key
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-    // Get form data
     const formData = {
-      from_name: e.target.name.value,
+      first_name: e.target.firstName.value,
+      last_name: e.target.lastName.value,
       from_email: e.target.email.value,
-      subject: e.target.subject.value,
+      company: e.target.company.value,
+      service: "Website HomePage Contact Form",
       message: e.target.message.value,
     };
 
@@ -92,10 +92,10 @@ const Contact = () => {
                 <div>
                   <div className="text-sm text-muted-foreground">Phone</div>
                   <a
-                    href="tel:+27673102522"
+                    href="tel:+27632815237"
                     className="text-foreground hover:text-primary transition-colors"
                   >
-                    (+27) 67 310 2522
+                    (+27) 63 281 5237
                   </a>
                 </div>
               </div>
@@ -116,75 +116,27 @@ const Contact = () => {
 
           {/* Right Content - Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Names */}
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label
-                  htmlFor="name"
-                  className="text-sm font-medium text-foreground"
-                >
-                  Name
-                </label>
-                <Input
-                  id="name"
-                  placeholder="Your name"
-                  required
-                  className="bg-card/50 border-border focus:border-primary"
-                />
-              </div>
-              <div className="space-y-2">
-                <label
-                  htmlFor="email"
-                  className="text-sm font-medium text-foreground"
-                >
-                  Email
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="your@email.com"
-                  required
-                  className="bg-card/50 border-border focus:border-primary"
-                />
-              </div>
+              <Input name="firstName" placeholder="First Name" required />
+              <Input name="lastName" placeholder="Last Name" required />
             </div>
 
-            <div className="space-y-2">
-              <label
-                htmlFor="subject"
-                className="text-sm font-medium text-foreground"
-              >
-                Subject
-              </label>
-              <Input
-                id="subject"
-                placeholder="How can we help?"
-                required
-                className="bg-card/50 border-border focus:border-primary"
-              />
+            {/* Email + Company */}
+            <div className="grid sm:grid-cols-2 gap-4">
+              <Input name="email" type="email" placeholder="Email" required />
+              <Input name="company" placeholder="Company (optional)" />
             </div>
 
-            <div className="space-y-2">
-              <label
-                htmlFor="message"
-                className="text-sm font-medium text-foreground"
-              >
-                Message
-              </label>
-              <Textarea
-                id="message"
-                placeholder="Tell us about your project..."
-                rows={5}
-                required
-                className="bg-card/50 border-border focus:border-primary resize-none"
-              />
-            </div>
+            {/* Message */}
+            <Textarea
+              name="message"
+              rows={5}
+              placeholder="Tell us about your project..."
+              required
+            />
 
-            <Button
-              type="submit"
-              size="lg"
-              disabled={isSubmitting}
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90 glow"
-            >
+            <Button type="submit" disabled={isSubmitting} className="w-full">
               {isSubmitting ? (
                 "Sending..."
               ) : (

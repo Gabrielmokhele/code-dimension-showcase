@@ -29,6 +29,7 @@ Your contact form is now configured to send emails using EmailJS! Follow these s
    - `{{message}}` - Their message
 
 Example template:
+
 ```
 Subject: New Contact Form Submission from {{first_name}} {{last_name}}
 
@@ -58,17 +59,19 @@ This email was sent from the Code Dimension contact form.
 Open these files and replace the placeholder values:
 
 ### File: `src/pages/Contact.jsx` (around line 50)
+
 ```javascript
-const serviceId = 'YOUR_SERVICE_ID';      // Replace with your Service ID
-const templateId = 'YOUR_TEMPLATE_ID';    // Replace with your Template ID
-const publicKey = 'YOUR_PUBLIC_KEY';      // Replace with your Public Key
+const serviceId = "YOUR_SERVICE_ID"; // Replace with your Service ID
+const templateId = "YOUR_TEMPLATE_ID"; // Replace with your Template ID
+const publicKey = "YOUR_PUBLIC_KEY"; // Replace with your Public Key
 ```
 
 ### File: `src/components/Contact.jsx` (around line 19)
+
 ```javascript
-const serviceId = 'YOUR_SERVICE_ID';      // Replace with your Service ID
-const templateId = 'YOUR_TEMPLATE_ID';    // Replace with your Template ID
-const publicKey = 'YOUR_PUBLIC_KEY';      // Replace with your Public Key
+const serviceId = "YOUR_SERVICE_ID"; // Replace with your Service ID
+const templateId = "YOUR_TEMPLATE_ID"; // Replace with your Template ID
+const publicKey = "YOUR_PUBLIC_KEY"; // Replace with your Public Key
 ```
 
 ## Step 6: Test Your Form

@@ -1,6 +1,13 @@
 import { Mail, Phone, MapPin, Send, Clock, Globe } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useState } from "react";
@@ -19,9 +26,9 @@ const contactMethods = [
   {
     icon: Phone,
     title: "Call Us",
-    detail: "(+27) 67 310 2522",
+    detail: "(+27) 63 281 5237",
     description: "Speak directly with our team during business hours.",
-    action: "tel:+27673102522",
+    action: "tel:+27632815237",
   },
   {
     icon: MapPin,
@@ -37,7 +44,7 @@ const offices = [
     city: "Pretoria",
     country: "South Africa",
     address: "Pretoria, South Africa",
-    phone: "(+27) 67 310 2522",
+    phone: "(+27) 63 281 5237",
     email: "hello@codedimension.site",
   },
 ];
@@ -45,23 +52,22 @@ const offices = [
 const Contact = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [service, setService] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // EmailJS Configuration - REPLACE THESE WITH YOUR ACTUAL VALUES
-    const serviceId = "YOUR_SERVICE_ID";
-    const templateId = "YOUR_TEMPLATE_ID";
-    const publicKey = "YOUR_PUBLIC_KEY";
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-    // Get form data
     const formData = {
       first_name: e.target.firstName.value,
       last_name: e.target.lastName.value,
       from_email: e.target.email.value,
       company: e.target.company.value,
-      service: e.target.service.value,
+      service,
       message: e.target.message.value,
     };
 
@@ -77,6 +83,7 @@ const Contact = () => {
             "Thank you for contacting us. We'll get back to you within 24 hours.",
         });
         e.target.reset();
+        setService("");
       })
       .catch((error) => {
         console.error("Failed to send email:", error);
@@ -209,13 +216,34 @@ const Contact = () => {
                     <label className="block text-sm font-medium mb-2">
                       Service Interest
                     </label>
-
-                    <input
-                      type="text"
-                      name="service"
-                      className="w-full px-4 py-2 rounded-md bg-background border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                      placeholder="Service of Interest"
-                    />
+                    <Select value={service} onValueChange={setService}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a service" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Software Development - Web App">
+                          Software Development — Web App
+                        </SelectItem>
+                        <SelectItem value="Software Development - Mobile App">
+                          Software Development — Mobile App (iOS / Android)
+                        </SelectItem>
+                        <SelectItem value="Software Development - E-commerce">
+                          Software Development — E-commerce Platform
+                        </SelectItem>
+                        <SelectItem value="Software Development - Enterprise / API">
+                          Software Development — Enterprise / API Integration
+                        </SelectItem>
+                        <SelectItem value="AI Integration & Chatbots">
+                          AI Integration & Chatbots
+                        </SelectItem>
+                        <SelectItem value="VR Experience Services">
+                          VR Experience Services (Events & Shows)
+                        </SelectItem>
+                        <SelectItem value="Other / Not sure yet">
+                          Other / Not sure yet
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
 
                   <div>
